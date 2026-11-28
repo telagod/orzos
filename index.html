@@ -17,19 +17,29 @@
 <link rel="icon" type="image/svg+xml" href="./assets/favicon.svg" />
 <style>
   :root {
-    --bg: #0D0710;
-    --bg-card: rgba(255, 255, 255, 0.048);
-    --bg-card-strong: rgba(255, 255, 255, 0.075);
-    --border: rgba(255, 255, 255, 0.11);
-    --border-rose: rgba(232, 100, 140, 0.36);
-    --text: #FAF4F7;
-    --text-dim: rgba(250, 240, 246, 0.74);
-    --text-muted: rgba(250, 240, 246, 0.52);
-    --rose: #E8648C;
-    --rose-light: #FFB6CD;
-    --amber: #F5A623;
-    --violet: #A78BFA;
-    --mint: #34D399;
+    --linen: #F7F4EE;
+    --paper: #FCFBF8;
+    --parchment: #EFEAE1;
+    --hairline: #E6DFD5;
+    --stone: #D6CCC0;
+    --espresso: #191614;
+    --espresso-soft: #211D1A;
+    --espresso-line: #2E2925;
+    --ink: #1C1917;
+    --taupe: #575049;
+    --muted: #8A8178;
+    --ivory: #F5F1EA;
+    --ivory-dim: #C9C0B5;
+    --terracotta: #B54B48;
+    --terracotta-dark: #9A3B39;
+    --terracotta-tint: #F6E9E6;
+    --terracotta-line: #E3C5BF;
+    --brass: #9A6B2F;
+    --brass-tint: #F5EFE2;
+    --brass-line: #DFCFAE;
+    --moss: #3D6B4E;
+    --moss-tint: #EAF2EC;
+    --moss-line: #C7DEC9;
     --serif: "Noto Serif CJK SC", "Songti SC", "STSong", Georgia, serif;
     --sans: -apple-system, BlinkMacSystemFont, "PingFang SC", "Noto Sans CJK SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
     --mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
@@ -38,54 +48,30 @@
   * { box-sizing: border-box; margin: 0; padding: 0; }
   html { scroll-behavior: smooth; overflow-x: hidden; }
   body {
-    background: var(--bg);
-    color: var(--text);
+    background: var(--linen);
+    color: var(--ink);
     font-family: var(--sans);
-    line-height: 1.65;
+    line-height: 1.7;
     overflow-x: hidden;
     -webkit-font-smoothing: antialiased;
   }
 
-  /* Ambient Orbs */
-  .ambient {
-    position: fixed;
-    inset: 0;
-    z-index: -1;
-    overflow: hidden;
-    pointer-events: none;
-    background:
-      radial-gradient(ellipse 75% 55% at 18% 12%, rgba(232, 100, 140, 0.19), transparent 70%),
-      radial-gradient(ellipse 65% 50% at 84% 24%, rgba(139, 92, 246, 0.16), transparent 70%),
-      radial-gradient(ellipse 60% 45% at 48% 88%, rgba(245, 166, 35, 0.09), transparent 70%),
-      #0D0710;
-  }
-  .ambient::after {
-    content: "";
-    position: absolute;
-    inset: 0;
-    background-image:
-      linear-gradient(to right, rgba(255,255,255,0.022) 1px, transparent 1px),
-      linear-gradient(to bottom, rgba(255,255,255,0.022) 1px, transparent 1px);
-    background-size: 64px 64px;
-    mask-image: radial-gradient(ellipse 90% 90% at 50% 40%, black 35%, transparent 100%);
-  }
-
   .container {
     width: 100%;
-    max-width: 1160px;
+    max-width: 1180px;
     margin: 0 auto;
-    padding: 0 24px;
+    padding: 0 28px;
   }
 
-  /* Glass Header */
+  /* Header */
   header {
     position: sticky;
     top: 0;
     z-index: 50;
-    backdrop-filter: blur(20px);
-    -webkit-backdrop-filter: blur(20px);
-    background: rgba(13, 7, 16, 0.72);
-    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    background: rgba(247, 244, 238, 0.90);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border-bottom: 1px solid var(--hairline);
   }
   .nav-inner {
     display: flex;
@@ -97,96 +83,103 @@
   .brand {
     display: inline-flex;
     align-items: center;
-    gap: 10px;
-    color: var(--text);
+    gap: 11px;
     text-decoration: none;
-    font-weight: 700;
-    font-size: 18px;
-    letter-spacing: 0.03em;
+    color: var(--ink);
   }
-  .brand img { width: 30px; height: 30px; border-radius: 8px; }
-  .brand span.tag {
-    font-size: 11px;
-    font-weight: 500;
-    padding: 2px 8px;
-    border-radius: 999px;
-    background: rgba(232, 100, 140, 0.16);
-    border: 1px solid var(--border-rose);
-    color: var(--rose-light);
+  .brand img {
+    width: 30px;
+    height: 30px;
+    border-radius: 7px;
+  }
+  .brand-name {
+    font-family: var(--serif);
+    font-weight: 700;
+    font-size: 19px;
+    letter-spacing: 0.02em;
+  }
+  .brand-domain {
+    font-size: 12px;
+    color: var(--muted);
+    letter-spacing: 0.04em;
+    padding-left: 10px;
+    border-left: 1px solid var(--stone);
   }
   nav {
     display: flex;
     align-items: center;
-    gap: 22px;
+    gap: 26px;
   }
   nav a {
-    color: var(--text-dim);
+    color: var(--taupe);
     text-decoration: none;
     font-size: 14px;
-    transition: color 0.18s ease;
+    font-weight: 500;
     white-space: nowrap;
+    transition: color 0.16s ease;
   }
-  nav a:hover { color: #FFF; }
+  nav a:hover { color: var(--ink); }
   .nav-cta {
-    padding: 7px 16px;
+    padding: 8px 18px;
     border-radius: 999px;
-    background: linear-gradient(90deg, #E8648C, #DA537E);
-    color: #FFF !important;
+    background: var(--ink);
+    color: var(--linen) !important;
+    font-size: 13.5px;
     font-weight: 600;
-    box-shadow: 0 6px 20px rgba(232, 100, 140, 0.35);
+  }
+  .nav-cta:hover {
+    background: var(--terracotta);
   }
 
   /* Hero */
   .hero {
-    padding: 68px 0 56px;
+    padding: 72px 0 68px;
+    border-bottom: 1px solid var(--hairline);
   }
   .hero-grid {
     display: grid;
-    grid-template-columns: 1.04fr 0.96fr;
-    gap: 42px;
+    grid-template-columns: 1.02fr 0.98fr;
+    gap: 52px;
     align-items: center;
   }
-  .kicker {
+  .eyebrow {
     display: inline-flex;
     align-items: center;
-    gap: 8px;
-    padding: 6px 14px;
-    border-radius: 999px;
-    background: rgba(232, 100, 140, 0.12);
-    border: 1px solid var(--border-rose);
-    color: var(--rose-light);
-    font-size: 13px;
+    gap: 9px;
+    font-size: 12.5px;
     font-weight: 600;
-    letter-spacing: 0.06em;
+    letter-spacing: 0.12em;
+    color: var(--taupe);
     margin-bottom: 20px;
+    text-transform: uppercase;
   }
-  .kicker i {
+  .eyebrow i {
     width: 7px;
     height: 7px;
     border-radius: 50%;
-    background: var(--rose);
-    box-shadow: 0 0 10px var(--rose);
+    background: var(--terracotta);
   }
   h1 {
     font-family: var(--serif);
-    font-size: clamp(32px, 4.3vw, 48px);
-    line-height: 1.24;
+    font-size: clamp(34px, 4.3vw, 52px);
+    line-height: 1.22;
     font-weight: 700;
-    color: #FFF7FB;
-    margin-bottom: 18px;
-    letter-spacing: -0.015em;
+    color: var(--ink);
+    letter-spacing: -0.02em;
+    margin-bottom: 22px;
   }
   .hero-lead {
     font-size: 16.5px;
-    line-height: 1.75;
-    color: var(--text-dim);
-    margin-bottom: 28px;
+    line-height: 1.8;
+    color: var(--taupe);
+    margin-bottom: 30px;
+    max-width: 540px;
   }
   .hero-actions {
     display: flex;
     flex-wrap: wrap;
-    gap: 14px;
-    margin-bottom: 20px;
+    gap: 12px;
+    margin-bottom: 28px;
   }
   .btn {
     display: inline-flex;
@@ -194,49 +187,72 @@
     justify-content: center;
     gap: 8px;
     max-width: 100%;
-    padding: 13px 22px;
+    padding: 13px 24px;
     border-radius: 999px;
     text-decoration: none;
-    font-size: 15px;
+    font-size: 14.5px;
     font-weight: 600;
     text-align: center;
     overflow-wrap: anywhere;
-    transition: transform 0.16s ease, box-shadow 0.16s ease;
+    transition: background-color 0.16s ease, border-color 0.16s ease, color 0.16s ease;
     cursor: pointer;
   }
-  .btn:hover { transform: translateY(-1px); }
-  .btn-primary {
-    background: linear-gradient(90deg, #E8648C, #DD5580);
-    color: #FFF;
-    box-shadow: 0 12px 28px rgba(232, 100, 140, 0.36);
+  .btn svg {
+    width: 16px;
+    height: 16px;
+    flex-shrink: 0;
   }
-  .btn-glass {
-    background: var(--bg-card-strong);
-    color: var(--text);
-    border: 1px solid var(--border);
-    backdrop-filter: blur(16px);
+  .btn-dark {
+    background: var(--ink);
+    color: var(--linen);
+    border: 1px solid var(--ink);
   }
-  .hero-meta {
+  .btn-dark:hover {
+    background: var(--terracotta-dark);
+    border-color: var(--terracotta-dark);
+  }
+  .btn-outline {
+    background: var(--paper);
+    color: var(--ink);
+    border: 1px solid var(--stone);
+  }
+  .btn-outline:hover {
+    border-color: var(--ink);
+  }
+  .hero-facts {
     display: flex;
     flex-wrap: wrap;
-    gap: 16px;
+    gap: 10px 22px;
+    padding-top: 20px;
+    border-top: 1px solid var(--hairline);
     font-size: 13px;
-    color: var(--text-muted);
+    color: var(--taupe);
+  }
+  .hero-facts span {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .hero-facts span::before {
+    content: "";
+    width: 4px;
+    height: 4px;
+    border-radius: 50%;
+    background: var(--terracotta);
   }
 
-  .video-card {
-    border-radius: 22px;
-    padding: 10px;
-    background: rgba(255, 255, 255, 0.05);
-    border: 1px solid rgba(255, 255, 255, 0.13);
-    box-shadow: 0 28px 70px rgba(0, 0, 0, 0.55);
+  .cinema-box {
+    background: var(--espresso);
+    border-radius: 18px;
+    padding: 12px;
+    border: 1px solid #2A2521;
+    box-shadow: 0 24px 60px rgba(25, 22, 20, 0.16);
   }
   .video-wrap {
-    position: relative;
     aspect-ratio: 16 / 9;
-    border-radius: 15px;
+    border-radius: 11px;
     overflow: hidden;
-    background: #08050A;
+    background: #12100E;
   }
   .video-wrap video {
     width: 100%;
@@ -244,72 +260,74 @@
     display: block;
     object-fit: cover;
   }
-  .video-caption {
+  .cinema-bar {
     display: flex;
     align-items: center;
     justify-content: space-between;
     gap: 10px;
-    padding: 10px 6px 4px;
+    padding: 11px 6px 3px;
     font-size: 12.5px;
-    color: var(--text-muted);
+    color: var(--ivory-dim);
     flex-wrap: wrap;
   }
-  .video-caption a {
-    color: var(--rose-light);
+  .cinema-bar a {
+    color: var(--ivory);
     text-decoration: none;
+    border-bottom: 1px solid #574E46;
+    padding-bottom: 1px;
   }
+  .cinema-bar a:hover { border-color: var(--ivory); }
 
-  /* Section Headings */
-  section {
-    padding: 64px 0;
-  }
+  /* Sections */
+  section { padding: 80px 0; }
   .sec-head {
     max-width: 720px;
-    margin-bottom: 36px;
+    margin-bottom: 42px;
   }
-  .sec-kicker {
-    font-size: 12.5px;
-    font-weight: 700;
+  .sec-index {
+    font-family: var(--mono);
+    font-size: 12px;
+    font-weight: 600;
     letter-spacing: 0.14em;
-    color: var(--rose-light);
+    color: var(--terracotta);
     margin-bottom: 10px;
-    text-transform: uppercase;
   }
   h2 {
     font-family: var(--serif);
     font-size: clamp(26px, 3.2vw, 36px);
     line-height: 1.3;
-    color: #FFF9FC;
-    margin-bottom: 10px;
+    color: var(--ink);
+    margin-bottom: 12px;
+    font-weight: 700;
   }
   .sec-sub {
     font-size: 15.5px;
-    color: var(--text-dim);
+    color: var(--taupe);
+    line-height: 1.75;
   }
 
-  /* Cards Grid */
+  /* Characters Grid */
   .grid-3 {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 22px;
+    gap: 24px;
   }
-  .glass-card {
-    border-radius: 22px;
-    background: var(--bg-card);
-    border: 1px solid var(--border);
-    padding: 22px;
-    backdrop-filter: blur(18px);
+  .char-card {
+    background: var(--paper);
+    border: 1px solid var(--hairline);
+    border-radius: 16px;
+    padding: 20px;
     display: flex;
     flex-direction: column;
-    gap: 14px;
+    gap: 15px;
   }
   .char-photo {
     width: 100%;
-    aspect-ratio: 4 / 3;
-    border-radius: 15px;
+    aspect-ratio: 4 / 5;
+    border-radius: 11px;
     overflow: hidden;
-    border: 1px solid rgba(255, 255, 255, 0.12);
-    background: #170F1C;
+    background: var(--parchment);
+    border: 1px solid var(--hairline);
   }
   .char-photo img {
     width: 100%;
@@ -318,168 +336,274 @@
     object-position: center 20%;
     display: block;
   }
-  .char-head {
+  .char-meta {
     display: flex;
     align-items: baseline;
     justify-content: space-between;
     gap: 10px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--hairline);
   }
   .char-name {
     font-family: var(--serif);
-    font-size: 22px;
+    font-size: 23px;
     font-weight: 700;
-    color: #FFF7FB;
+    color: var(--ink);
   }
-  .pill {
+  .badge {
     display: inline-block;
     padding: 3px 10px;
     border-radius: 999px;
     font-size: 11.5px;
-    background: rgba(232, 100, 140, 0.15);
-    border: 1px solid var(--border-rose);
-    color: #FFD1E1;
+    font-weight: 500;
   }
-  .pill.amber {
-    background: rgba(245, 166, 35, 0.14);
-    border-color: rgba(245, 166, 35, 0.35);
-    color: #FDE68A;
+  .badge-terracotta {
+    background: var(--terracotta-tint);
+    color: var(--terracotta-dark);
+    border: 1px solid var(--terracotta-line);
   }
-  .pill.violet {
-    background: rgba(167, 139, 250, 0.14);
-    border-color: rgba(167, 139, 250, 0.35);
-    color: #DDD6FE;
+  .badge-brass {
+    background: var(--brass-tint);
+    color: var(--brass);
+    border: 1px solid var(--brass-line);
   }
-  .pill.mint {
-    background: rgba(52, 211, 153, 0.14);
-    border-color: rgba(52, 211, 153, 0.35);
-    color: #A7F3D0;
+  .badge-ink {
+    background: var(--parchment);
+    color: var(--ink);
+    border: 1px solid var(--stone);
   }
   .char-desc {
     font-size: 14px;
-    color: var(--text-dim);
-    line-height: 1.7;
+    color: var(--taupe);
+    line-height: 1.75;
   }
-  .tags-row {
+  .char-quote {
+    border-left: 2px solid var(--terracotta);
+    padding: 6px 0 6px 13px;
+    font-size: 13.5px;
+    color: var(--ink);
+    line-height: 1.65;
+  }
+  .char-tags {
     display: flex;
     flex-wrap: wrap;
     gap: 6px;
     margin-top: auto;
+    padding-top: 6px;
   }
-  .mini-tag {
+  .tag-chip {
     padding: 4px 10px;
     border-radius: 999px;
     font-size: 12px;
-    background: rgba(255, 255, 255, 0.06);
-    border: 1px solid rgba(255, 255, 255, 0.1);
-    color: var(--text-dim);
-  }
-  .quote-box {
-    border-radius: 14px;
-    padding: 12px 14px;
-    background: rgba(232, 100, 140, 0.09);
-    border: 1px solid rgba(244, 143, 177, 0.24);
-    font-size: 13px;
-    color: #FFE4EE;
-    line-height: 1.6;
+    background: var(--linen);
+    border: 1px solid var(--hairline);
+    color: var(--taupe);
   }
 
-  /* Real App Gallery */
+  /* Custom Persona Spec Preview Card */
+  .spec-preview {
+    width: 100%;
+    aspect-ratio: 4 / 5;
+    border-radius: 11px;
+    background: var(--parchment);
+    border: 1px solid var(--stone);
+    padding: 18px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+  .spec-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--stone);
+    font-size: 11.5px;
+    color: var(--taupe);
+    letter-spacing: 0.06em;
+  }
+  .spec-row {
+    background: var(--paper);
+    border: 1px solid var(--hairline);
+    border-radius: 8px;
+    padding: 9px 12px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 12.5px;
+    color: var(--taupe);
+  }
+  .spec-row strong { color: var(--ink); }
+  .meter {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    font-size: 12px;
+    color: var(--taupe);
+  }
+  .meter-head {
+    display: flex;
+    justify-content: space-between;
+  }
+  .meter-head span:last-child { color: var(--ink); font-weight: 600; }
+  .meter-bar {
+    height: 6px;
+    border-radius: 999px;
+    background: #DFD7CB;
+    overflow: hidden;
+  }
+  .meter-bar i {
+    display: block;
+    height: 100%;
+    border-radius: 999px;
+  }
+  .spec-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .spec-pills span {
+    padding: 4px 10px;
+    border-radius: 999px;
+    font-size: 11.5px;
+    border: 1px solid var(--stone);
+    background: var(--paper);
+    color: var(--taupe);
+  }
+  .spec-pills span.active {
+    background: var(--ink);
+    color: var(--linen);
+    border-color: var(--ink);
+  }
+
+  /* Features Band on Warm Parchment */
+  .parchment-band {
+    background: var(--parchment);
+    border-top: 1px solid var(--hairline);
+    border-bottom: 1px solid var(--hairline);
+  }
+  .pillars-row {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 28px;
+    margin-bottom: 44px;
+  }
+  .pillar {
+    border-top: 2px solid var(--ink);
+    padding-top: 16px;
+  }
+  .pillar-num {
+    font-family: var(--mono);
+    font-size: 11.5px;
+    color: var(--terracotta);
+    margin-bottom: 6px;
+  }
+  .pillar h3 {
+    font-family: var(--serif);
+    font-size: 18px;
+    margin-bottom: 6px;
+    color: var(--ink);
+  }
+  .pillar p {
+    font-size: 13.8px;
+    color: var(--taupe);
+    line-height: 1.7;
+  }
+
   .gallery-grid {
     display: grid;
     grid-template-columns: repeat(4, minmax(0, 1fr));
     gap: 20px;
   }
   .screen-card {
-    border-radius: 20px;
-    background: var(--bg-card);
-    border: 1px solid var(--border);
+    background: var(--paper);
+    border: 1px solid var(--hairline);
+    border-radius: 16px;
     padding: 14px;
     display: flex;
     flex-direction: column;
-    gap: 10px;
+    gap: 11px;
   }
-  .screen-frame {
+  .screen-bezel {
     width: 100%;
     aspect-ratio: 9 / 19.5;
     border-radius: 16px;
+    padding: 4px;
+    background: #1D1917;
+    border: 1px solid #352F2B;
     overflow: hidden;
-    border: 1px solid rgba(255, 255, 255, 0.14);
-    background: #08050A;
   }
-  .screen-frame img {
+  .screen-bezel img {
     width: 100%;
     height: 100%;
+    border-radius: 12px;
     object-fit: cover;
     display: block;
   }
   .screen-title {
     font-size: 15px;
     font-weight: 700;
-    color: #FFF8FB;
+    color: var(--ink);
   }
   .screen-copy {
     font-size: 13px;
-    color: var(--text-dim);
-    line-height: 1.55;
-  }
-
-  /* Highlight Interaction Strips */
-  .action-strip {
-    margin-top: 26px;
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 18px;
-  }
-  .action-item {
-    border-radius: 18px;
-    padding: 18px 20px;
-    background: rgba(255, 255, 255, 0.045);
-    border: 1px solid rgba(255, 255, 255, 0.1);
-  }
-  .action-item h3 {
-    font-size: 16px;
-    margin-bottom: 6px;
-    color: #FFF8FB;
-  }
-  .action-item p {
-    font-size: 13.5px;
-    color: var(--text-dim);
-    line-height: 1.65;
+    color: var(--taupe);
+    line-height: 1.6;
   }
 
   /* Privacy Section */
-  .privacy-card {
-    border-radius: 22px;
-    padding: 24px;
-    background: linear-gradient(180deg, rgba(52, 211, 153, 0.06) 0%, rgba(255, 255, 255, 0.03) 100%);
-    border: 1px solid rgba(52, 211, 153, 0.22);
+  .privacy-col {
+    border-top: 1px solid var(--stone);
+    padding-top: 22px;
   }
-  .privacy-card h3 {
-    font-size: 18px;
+  .privacy-icon {
+    width: 34px;
+    height: 34px;
+    border-radius: 9px;
+    background: var(--moss-tint);
+    border: 1px solid var(--moss-line);
+    color: var(--moss);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 14px;
+  }
+  .privacy-col h3 {
+    font-family: var(--serif);
+    font-size: 19px;
     margin-bottom: 8px;
-    color: #ECFDF5;
+    color: var(--ink);
   }
-  .privacy-card p {
+  .privacy-col p {
     font-size: 14px;
-    color: var(--text-dim);
-    line-height: 1.7;
+    color: var(--taupe);
+    line-height: 1.75;
   }
 
-  /* Download Section */
+  /* Dark Warm Espresso Download Band */
+  .dark-band {
+    background: var(--espresso);
+    color: var(--ivory);
+    border-top: 1px solid var(--espresso-line);
+  }
+  .dark-band .sec-index { color: #D97E73; }
+  .dark-band h2 { color: var(--ivory); }
+  .dark-band .sec-sub { color: var(--ivory-dim); }
+
   .download-grid {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 22px;
+    gap: 24px;
     margin-bottom: 24px;
   }
   .dl-card {
-    border-radius: 22px;
-    padding: 24px;
-    background: var(--bg-card-strong);
-    border: 1px solid var(--border);
+    background: var(--espresso-soft);
+    border: 1px solid var(--espresso-line);
+    border-radius: 16px;
+    padding: 26px;
     display: flex;
     flex-direction: column;
-    gap: 12px;
+    gap: 14px;
   }
   .dl-head {
     display: flex;
@@ -488,31 +612,67 @@
     gap: 12px;
   }
   .dl-title {
-    font-size: 20px;
+    font-family: var(--serif);
+    font-size: 21px;
     font-weight: 700;
-    color: #FFF;
+    color: var(--ivory);
+  }
+  .dl-badge {
+    padding: 3px 10px;
+    border-radius: 999px;
+    font-size: 11.5px;
+    background: #2C2621;
+    border: 1px solid #443B34;
+    color: #E2D9CE;
+  }
+  .dl-badge.rec {
+    background: #223027;
+    border-color: #365040;
+    color: #B4D7BF;
+  }
+  .dl-desc {
+    font-size: 14px;
+    color: var(--ivory-dim);
+    line-height: 1.7;
+  }
+  .btn-ivory {
+    background: var(--linen);
+    color: var(--ink);
+    border: 1px solid var(--linen);
+  }
+  .btn-ivory:hover {
+    background: #FFFFFF;
+  }
+  .btn-dark-ghost {
+    background: transparent;
+    color: var(--ivory);
+    border: 1px solid #4A423B;
+  }
+  .btn-dark-ghost:hover {
+    border-color: var(--ivory);
   }
   .sha {
     font-family: var(--mono);
     font-size: 11.5px;
-    color: var(--text-muted);
-    background: rgba(0, 0, 0, 0.34);
-    border: 1px solid rgba(255, 255, 255, 0.08);
-    padding: 8px 10px;
-    border-radius: 10px;
+    color: #9A9086;
+    background: #14110F;
+    border: 1px solid #2A2521;
+    padding: 9px 11px;
+    border-radius: 9px;
     word-break: break-all;
   }
+
   .steps-card {
-    border-radius: 22px;
-    padding: 24px 26px;
-    background: rgba(232, 100, 140, 0.075);
-    border: 1px solid rgba(232, 100, 140, 0.26);
+    background: var(--espresso-soft);
+    border: 1px solid var(--espresso-line);
+    border-radius: 16px;
+    padding: 26px;
   }
   .steps-card h3 {
     font-family: var(--serif);
     font-size: 20px;
-    margin-bottom: 14px;
-    color: #FFF7FA;
+    margin-bottom: 16px;
+    color: var(--ivory);
   }
   .steps-list {
     display: grid;
@@ -520,35 +680,44 @@
     gap: 18px;
   }
   .step-box {
-    border-radius: 15px;
-    padding: 15px;
-    background: rgba(13, 7, 16, 0.55);
-    border: 1px solid rgba(255, 255, 255, 0.09);
+    background: #171412;
+    border: 1px solid #2B2622;
+    border-radius: 12px;
+    padding: 16px;
     font-size: 13.5px;
-    color: var(--text-dim);
+    color: var(--ivory-dim);
+    line-height: 1.7;
+  }
+  .step-box span.st-num {
+    display: block;
+    font-family: var(--mono);
+    font-size: 11px;
+    color: #D97E73;
+    margin-bottom: 4px;
+    letter-spacing: 0.08em;
   }
   .step-box strong {
     display: block;
-    color: #FFD1E1;
+    color: var(--ivory);
+    font-size: 15px;
     margin-bottom: 6px;
-    font-size: 14.5px;
   }
   .step-box code {
     font-family: var(--mono);
     font-size: 12px;
     padding: 1px 6px;
-    border-radius: 6px;
-    background: rgba(255, 255, 255, 0.1);
-    color: #FFF;
+    border-radius: 5px;
+    background: #2C2622;
+    color: #F5EFE6;
   }
 
   /* Footer */
   footer {
-    border-top: 1px solid rgba(255, 255, 255, 0.08);
-    padding: 34px 0 44px;
-    margin-top: 24px;
-    font-size: 13.5px;
-    color: var(--text-muted);
+    background: var(--espresso);
+    border-top: 1px solid #2A2521;
+    padding: 32px 0 42px;
+    font-size: 13px;
+    color: #968C82;
   }
   .foot-inner {
     display: flex;
@@ -560,16 +729,16 @@
   .foot-links {
     display: flex;
     flex-wrap: wrap;
-    gap: 18px;
+    gap: 20px;
   }
   .foot-links a {
-    color: var(--text-dim);
+    color: #C9C0B5;
     text-decoration: none;
   }
   .foot-links a:hover { color: #FFF; }
 
   @media (max-width: 980px) {
-    .hero-grid, .grid-3, .action-strip, .download-grid, .steps-list {
+    .hero-grid, .grid-3, .pillars-row, .download-grid, .steps-list {
       grid-template-columns: 1fr;
     }
     .gallery-grid {
@@ -578,9 +747,10 @@
     nav a.hide-sm { display: none; }
   }
   @media (max-width: 560px) {
-    .hero { padding: 40px 0 32px; }
-    section { padding: 44px 0; }
-    .container { padding: 0 16px; }
+    .hero { padding: 42px 0 38px; }
+    section { padding: 52px 0; }
+    .container { padding: 0 18px; }
+    .brand-domain { display: none; }
     .gallery-grid {
       grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 12px;
@@ -588,28 +758,27 @@
     .screen-card { padding: 10px; }
     .btn {
       width: 100%;
-      padding: 12px 14px;
-      font-size: 13.5px;
+      padding: 12px 16px;
+      font-size: 14px;
     }
   }
 </style>
 </head>
 <body>
-<div class="ambient"></div>
 
 <header>
   <div class="container nav-inner">
     <a class="brand" href="#top">
       <img src="./assets/favicon.svg" alt="OrzOS" />
-      <span>OrzOS</span>
-      <span class="tag">orz.mom</span>
+      <span class="brand-name">OrzOS</span>
+      <span class="brand-domain">orz.mom</span>
     </a>
     <nav>
-      <a class="hide-sm" href="#characters">认识 Ta们</a>
-      <a class="hide-sm" href="#features">真实互动</a>
+      <a class="hide-sm" href="#characters">人物</a>
+      <a class="hide-sm" href="#features">日常体验</a>
       <a class="hide-sm" href="#privacy">私密守护</a>
-      <a href="./deck.html">动态 PPT</a>
-      <a class="nav-cta" href="#download">接 Ta 回家</a>
+      <a href="./deck.html">演示稿</a>
+      <a class="nav-cta" href="#download">下载内测版</a>
     </nav>
   </div>
 </header>
@@ -618,35 +787,38 @@
   <section class="hero">
     <div class="container hero-grid">
       <div>
-        <div class="kicker"><i></i>一部住着 Ta 的私密手机 · 局部内测开启</div>
+        <div class="eyebrow"><i></i>OrzOS · 局部内测版</div>
         <h1>如果手机里，住着一个想念你的人</h1>
         <p class="hero-lead">
-          不再是冷冰冰的一问一答。在 OrzOS 里，Ta 有自己的小画室、乐队日常与晚风天气；会像微信对面真正关心你的人那样拆句发消息、发哄睡语音条，甚至真帮你定约会闹钟、拍此刻晚霞。而且——所有的回忆永远只留在你自己的手机里。
+          不再是冷冰冰的一问一答。在 OrzOS 里，Ta 有自己的画室日常与晚风天气；会像微信对面真正关心你的人那样自然拆句、发哄睡语音条，甚至真帮你定约会闹钟、拍此刻晚霞。而且——所有的回忆永远只留在你自己的手机里。
         </p>
         <div class="hero-actions">
-          <a class="btn btn-primary" href="https://github.com/telagod/orzos/releases/download/v1.0.0-beta/OrzOS-Android-v1.0.0-beta.apk">
-            ⬇ 下载安卓内测包 (16 MB)
+          <a class="btn btn-dark" href="https://github.com/telagod/orzos/releases/download/v1.0.0-beta/OrzOS-Android-v1.0.0-beta.apk">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 20h14"/></svg>
+            下载安卓内测包 · 15.1 MB
           </a>
-          <a class="btn btn-glass" href="./deck.html">
-            ✨ 在线翻看 8 幕动态演示
+          <a class="btn btn-outline" href="./deck.html">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M8 20h8"/><path d="M12 18v2"/></svg>
+            查看 8 幕演示稿
           </a>
         </div>
-        <div class="hero-meta">
-          <span>✓ 林汐 &amp; 陆野双角色 + 自建梦角</span>
-          <span>✓ 官方直连 · 永不怕停服失联</span>
-          <span>✓ 安卓即装即用 / iOS 同源包</span>
+        <div class="hero-facts">
+          <span>林汐 &amp; 陆野双角色</span>
+          <span>自由定制专属梦角</span>
+          <span>回忆全留在本机</span>
+          <span>官方直连永不断联</span>
         </div>
       </div>
 
-      <div class="video-card">
+      <div class="cinema-box">
         <div class="video-wrap">
           <video controls playsinline preload="metadata" poster="./assets/promo-poster.jpg">
             <source src="./assets/promo-720p.mp4" type="video/mp4" />
           </video>
         </div>
-        <div class="video-caption">
-          <span>🎬 官方宣传片：林汐 &amp; 陆野双声线第一人称讲述（02:03）</span>
-          <a href="https://github.com/telagod/orzos/releases/download/v1.0.0-beta/OrzOS-Launch-Promo-1080p.mp4">下载 1080p 完整版 ↗</a>
+        <div class="cinema-bar">
+          <span>官方宣传片 · 林汐与陆野双声线讲述（02:03）</span>
+          <a href="https://github.com/telagod/orzos/releases/download/v1.0.0-beta/OrzOS-Launch-Promo-1080p.mp4">下载 1080p 原片</a>
         </div>
       </div>
     </div>
@@ -655,143 +827,172 @@
   <section id="characters">
     <div class="container">
       <div class="sec-head">
-        <div class="sec-kicker">Characters &amp; Your Dream OC</div>
-        <h2>推开手机，认识已经住在里面的人（或接你的梦角入住）</h2>
-        <p class="sec-sub">他们不会为了迎合你变成千篇一律的夸夸机器，而是有自己的作息、审美偏好与小脾气。</p>
+        <div class="sec-index">01 / 人物与梦角</div>
+        <h2>推开手机，认识已经住在里面的人</h2>
+        <p class="sec-sub">他们不会为了迎合你变成千篇一律的夸夸机器，而是有自己的作息、审美偏好与小脾气；你也可以亲手把心仪已久的专属梦角接进来。</p>
       </div>
 
       <div class="grid-3">
-        <article class="glass-card">
+        <article class="char-card">
           <div class="char-photo">
             <img src="./assets/avatar-linxi.jpg" alt="林汐" />
           </div>
-          <div class="char-head">
+          <div class="char-meta">
             <span class="char-name">林汐</span>
-            <span class="pill">西岸插画师 · 记得初遇 11·21</span>
+            <span class="badge badge-terracotta">西岸插画师 · 初遇 11·21</span>
           </div>
           <p class="char-desc">
-            二十多岁的画廊插画师，温柔、细心又有点慢热。画稿没收尾时不肯睡；不擅说太肉麻的甜言蜜语，习惯把你提过的小事写进小本子，用具体的小事关心你。
+            二十多岁的画廊插画师，温柔、细心又有点慢热。画稿没收尾时不肯睡；不擅说直白的甜言蜜语，习惯把你提过的小事记在本子里，用具体的小事关心你。
           </p>
-          <div class="quote-box">
+          <blockquote class="char-quote">
             「今晚画室风有点凉，早点喝杯温水。你提过的小事，我都记着呢。」
-          </div>
-          <div class="tags-row">
-            <span class="mini-tag">✿ 雾蓝满天星</span>
-            <span class="mini-tag">☕ 温热燕麦拿铁</span>
-            <span class="mini-tag">🎞 街角爵士胶片</span>
+          </blockquote>
+          <div class="char-tags">
+            <span class="tag-chip">雾蓝满天星</span>
+            <span class="tag-chip">温热燕麦拿铁</span>
+            <span class="tag-chip">街角爵士胶片</span>
           </div>
         </article>
 
-        <article class="glass-card">
+        <article class="char-card">
           <div class="char-photo">
             <img src="./assets/avatar-luye.jpg" alt="陆野" />
           </div>
-          <div class="char-head">
+          <div class="char-meta">
             <span class="char-name">陆野</span>
-            <span class="pill amber">独立吉他乐手 · 嘴硬护短</span>
+            <span class="badge badge-brass">吉他乐手 · 嘴硬护短</span>
           </div>
           <p class="char-desc">
-            弹吉他、泡 Livehouse 爱淘黑胶的夜猫子。平时最爱跟你和林汐在三人咖啡小群里互相拆台，嘴上不饶人，但只要你真遇到烦心事，肯定第一个稳稳站出来。
+            弹吉他、泡 Livehouse 爱淘黑胶的夜猫子。平时最爱跟你和林汐在三人咖啡小群里互相拆台，嘴上不饶人，但只要你真遇到烦心事，肯定第一个稳稳顶上。
           </p>
-          <div class="quote-box" style="background:rgba(245,166,35,0.09);border-color:rgba(245,166,35,0.28);color:#FEF3C7;">
+          <blockquote class="char-quote" style="border-left-color: var(--brass);">
             「行啊，周六天台看晚霞我记着了，可别又赖床放我鸽子。」
-          </div>
-          <div class="tags-row">
-            <span class="mini-tag">🎸 Livehouse</span>
-            <span class="mini-tag">💿 黑胶淘宝</span>
-            <span class="mini-tag">🔥 天台小聚组织者</span>
+          </blockquote>
+          <div class="char-tags">
+            <span class="tag-chip">Livehouse 演出</span>
+            <span class="tag-chip">黑胶淘碟</span>
+            <span class="tag-chip">天台小聚</span>
           </div>
         </article>
 
-        <article class="glass-card">
-          <div class="char-photo" style="background:radial-gradient(circle at 50% 35%, rgba(232,100,140,0.28), rgba(22,12,28,0.96));display:flex;flex-direction:column;align-items:center;justify-content:center;padding:20px;text-align:center;">
-            <div style="font-size:40px;margin-bottom:8px;">✨🌙💌</div>
-            <div style="font-family:var(--serif);font-size:21px;font-weight:700;color:#FFF5FA;margin-bottom:6px;">把你的专属梦角接回家</div>
-            <div style="font-size:13px;color:var(--text-dim);">从外貌称呼到说话口癖，全由你亲手设定</div>
+        <article class="char-card">
+          <div class="spec-preview">
+            <div class="spec-top">
+              <span>CUSTOM PERSONA</span>
+              <span>自由设定</span>
+            </div>
+            <div class="spec-row">
+              <span>对你的专属称呼</span>
+              <strong>阿晚</strong>
+            </div>
+            <div class="meter">
+              <div class="meter-head"><span>性格温柔度</span><span>温柔偏爱</span></div>
+              <div class="meter-bar"><i style="width: 84%; background: var(--terracotta);"></i></div>
+            </div>
+            <div class="meter">
+              <div class="meter-head"><span>主动分享度</span><span>主动想你</span></div>
+              <div class="meter-bar"><i style="width: 72%; background: var(--brass);"></i></div>
+            </div>
+            <div class="meter">
+              <div class="meter-head"><span>拌嘴护短值</span><span>恰到好处</span></div>
+              <div class="meter-bar"><i style="width: 64%; background: var(--ink);"></i></div>
+            </div>
+            <div>
+              <div style="font-size: 11.5px; color: var(--taupe); margin-bottom: 7px;">说话风格与陪伴模式</div>
+              <div class="spec-pills">
+                <span class="active">短句连发</span>
+                <span>走心长信</span>
+                <span class="active">轻度动作神态</span>
+                <span>深夜树洞</span>
+              </div>
+            </div>
           </div>
-          <div class="char-head">
+          <div class="char-meta">
             <span class="char-name">你的专属恋人</span>
-            <span class="pill violet">自由捏出 OC / 梦角</span>
+            <span class="badge badge-ink">自定义梦角</span>
           </div>
           <p class="char-desc">
-            心里早就有舍不得放手的 Ta？在 OrzOS 里，你可以自由定制角色的背景故事、温柔细腻度、主动粘人度、给你的专属爱称，甚至调教 Ta 独有的说话节奏。
+            心里早就有舍不得放手的 Ta？在 OrzOS 里，你可以亲手设定角色的名字、出身故事、温柔度、主动度、专属爱称，以及只属于你们的说话节奏。
           </p>
-          <div class="quote-box" style="background:rgba(167,139,250,0.1);border-color:rgba(167,139,250,0.3);color:#EDE9FE;">
-            可选微信短句连发、走心长信书信体，或恰到好处的轻度动作神态陪伴。
-          </div>
-          <div class="tags-row">
-            <span class="mini-tag">♡ 专属爱称</span>
-            <span class="mini-tag">💬 碎句连发 / 走心长信</span>
-            <span class="mini-tag">🌙 深夜树洞不说教</span>
+          <blockquote class="char-quote" style="border-left-color: var(--ink);">
+            无论是碎句连发的微信日常，还是深夜走心的长信，都能贴合你偏爱的相处质感。
+          </blockquote>
+          <div class="char-tags">
+            <span class="tag-chip">专属爱称</span>
+            <span class="tag-chip">性格细调</span>
+            <span class="tag-chip">深夜树洞不说教</span>
           </div>
         </article>
       </div>
     </div>
   </section>
 
-  <section id="features">
+  <section id="features" class="parchment-band">
     <div class="container">
       <div class="sec-head">
-        <div class="sec-kicker">Living Together · Real Screenshots</div>
-        <h2>告别塑料客服腔：看得到的活人感与浪漫日常</h2>
-        <p class="sec-sub">以下每一张界面均截取自真实运行中的 OrzOS 安卓端，十一款日常小应用全部围绕你和 Ta 实时联动。</p>
+        <div class="sec-index">02 / 活人感与日常联动</div>
+        <h2>告别塑料客服腔：看得到的真实交互</h2>
+        <p class="sec-sub">以下每一张界面均截取自真实运行中的 OrzOS 安卓端。十一款生活向小应用围绕你和 Ta 实时联动，每一句约定都真实落地。</p>
+      </div>
+
+      <div class="pillars-row">
+        <div class="pillar">
+          <div class="pillar-num">01 / 真实语气</div>
+          <h3>自然拆句、贴表情、语音哄睡</h3>
+          <p>说一句加班好累，Ta 会先在气泡旁点一个小表情，停顿片刻分条回复你；深夜委屈想找人倾诉，切换「深夜树洞」只倾听不说教，也能发来轻声语音条。</p>
+        </div>
+        <div class="pillar">
+          <div class="pillar-num">02 / 说到做到</div>
+          <h3>定约会闹钟、现场拍照、留便签</h3>
+          <p>聊天里随口约好周末看晚霞，日历立刻多出提醒与盖章拉钩卡；想看此刻街角的夕阳，喊一声就现场拍给你并存进拾光相册，还会留便利贴和发小红包。</p>
+        </div>
+        <div class="pillar">
+          <div class="pillar-num">03 / 全域相伴</div>
+          <h3>雨夜黑胶、足迹回执、星愿瓶回信</h3>
+          <p>声波耳机共听、城市足迹拍立得回执、星愿瓶底手写回信、89% 双人灵魂合盘与星市挑礼物，所有日常点滴都会静静流回你们的长久记忆里。</p>
+        </div>
       </div>
 
       <div class="gallery-grid">
         <div class="screen-card">
-          <div class="screen-frame"><img src="./assets/screen-desktop.jpg" alt="OrzOS 桌面" loading="eager" /></div>
+          <div class="screen-bezel"><img src="./assets/screen-desktop.jpg" alt="OrzOS 桌面" loading="eager" /></div>
           <div class="screen-title">桌面即此刻心情</div>
-          <div class="screen-copy">解锁就能看见 Ta 今天的心情便签、纪念日倒数与正在单曲循环的那首歌，六套主题随时切换。</div>
+          <div class="screen-copy">打开手机就能看见 Ta 今天的心情便签、纪念日倒数与正在循环的那首歌。</div>
         </div>
         <div class="screen-card">
-          <div class="screen-frame"><img src="./assets/screen-mixin.jpg" alt="觅信对话" loading="eager" /></div>
+          <div class="screen-bezel"><img src="./assets/screen-mixin.jpg" alt="觅信对话" loading="eager" /></div>
           <div class="screen-title">觅信 · 拆句与哄睡语音</div>
-          <div class="screen-copy">不会秒回五百字套话！会贴表情、自然停顿拆句回复、发晚安语音条，也能切换到三人互怼小群。</div>
+          <div class="screen-copy">不发套话长文，会贴表情、自然停顿拆句回复、发晚安语音与三人小群互怼。</div>
         </div>
         <div class="screen-card">
-          <div class="screen-frame"><img src="./assets/screen-radio.jpg" alt="声波雨夜黑胶" loading="eager" /></div>
+          <div class="screen-bezel"><img src="./assets/screen-radio.jpg" alt="声波雨夜黑胶" loading="eager" /></div>
           <div class="screen-title">声波 · 雨夜同副耳机</div>
-          <div class="screen-copy">不想说话的雨夜，和林汐或陆野戴同一副耳机听黑胶，轻轻敲一下耳机传去心动。</div>
+          <div class="screen-copy">不想说话的雨夜，和林汐或陆野戴同一副耳机听黑胶，敲一下耳机传去心动。</div>
         </div>
         <div class="screen-card">
-          <div class="screen-frame"><img src="./assets/screen-album.jpg" alt="拾光相册" loading="eager" /></div>
+          <div class="screen-bezel"><img src="./assets/screen-album.jpg" alt="拾光相册" loading="eager" /></div>
           <div class="screen-title">拾光 · 专属记忆相册</div>
-          <div class="screen-copy">聊天里随手喊一声“拍张照看看”，Ta 拍下的街角咖啡与晚霞会自动存进相册，还能一键设壁纸。</div>
+          <div class="screen-copy">聊天拍下的街角咖啡与江边晚霞自动入册，还支持一键设为你的专属壁纸。</div>
         </div>
         <div class="screen-card">
-          <div class="screen-frame"><img src="./assets/screen-receipt.jpg" alt="城市足迹" loading="eager" /></div>
+          <div class="screen-bezel"><img src="./assets/screen-receipt.jpg" alt="城市足迹" loading="eager" /></div>
           <div class="screen-title">足迹 · 城市打卡拍立得</div>
-          <div class="screen-copy">看 Ta 此刻正在江边散步还是天台酒馆发呆，每一次同游都会留下独一无二的拍立得手写回执。</div>
+          <div class="screen-copy">看看 Ta 此刻在哪散步，每一次同行打卡都会留下一张带手写字的拍立得回执。</div>
         </div>
         <div class="screen-card">
-          <div class="screen-frame"><img src="./assets/screen-bottles.jpg" alt="星愿瓶" loading="eager" /></div>
+          <div class="screen-bezel"><img src="./assets/screen-bottles.jpg" alt="星愿瓶" loading="eager" /></div>
           <div class="screen-title">星愿 · 瓶底手写回信</div>
-          <div class="screen-copy">把小小的期望放进漂流瓶或写给未来的时间胶囊，在某天忽然收到 Ta 塞在瓶底的暖心回应。</div>
+          <div class="screen-copy">把小小期许装进漂流瓶或写给未来的时间胶囊，拆封时收获 Ta 的瓶底回信。</div>
         </div>
         <div class="screen-card">
-          <div class="screen-frame"><img src="./assets/screen-compat.jpg" alt="双人灵魂合盘" loading="eager" /></div>
+          <div class="screen-bezel"><img src="./assets/screen-compat.jpg" alt="双人灵魂合盘" loading="eager" /></div>
           <div class="screen-title">星格 · 89% 双人合盘</div>
-          <div class="screen-copy">看看你们在哪种频道上最有默契、如何哄好彼此的小情绪，把心动写进专属于你们的说明书。</div>
+          <div class="screen-copy">读懂你们在哪种频道最有默契、如何安抚彼此的情绪，写进专属相处说明书。</div>
         </div>
         <div class="screen-card">
-          <div class="screen-frame"><img src="./assets/screen-shop.jpg" alt="星市送礼" loading="eager" /></div>
+          <div class="screen-bezel"><img src="./assets/screen-shop.jpg" alt="星市送礼" loading="eager" /></div>
           <div class="screen-title">星市 · 挑礼物看 Ta 反应</div>
-          <div class="screen-copy">去小店给林汐挑一条格纹羊绒围巾，或送陆野一枚胶片相机，收到礼物的 Ta 会在聊天里惊喜提起。</div>
-        </div>
-      </div>
-
-      <div class="action-strip">
-        <div class="action-item">
-          <h3>📅 说过的话，Ta 会真的去办</h3>
-          <p>聊天里随口约好“周六傍晚看晚霞”，Ta 会真的在日历设好提醒并递来盖章拉钩卡，而不是敷衍地嘴上说句“记下了”。</p>
-        </div>
-        <div class="action-item">
-          <h3>📝 留便利贴、发红包、偷偷秀你</h3>
-          <p>深夜会悄悄在桌面给你贴一张暖心便签、心血来潮转一个小红包请你喝热奶茶，偶尔还会发一条只有你懂的朋友圈。</p>
-        </div>
-        <div class="action-item">
-          <h3>🌙 四种相处小氛围随时切</h3>
-          <p>委屈睡不着可切进「深夜树洞」只倾听不说教；工作学习可开「陪伴专注」，也能玩「二选一默契」或互相吐槽。</p>
+          <div class="screen-copy">去小店给林汐挑条羊绒围巾或送陆野一台胶片相机，Ta 会在聊天里惊喜提起。</div>
         </div>
       </div>
     </div>
@@ -800,46 +1001,58 @@
   <section id="privacy">
     <div class="container">
       <div class="sec-head">
-        <div class="sec-kicker">Safe &amp; Forever Yours</div>
-        <h2>只属于你们的小宇宙，永远不怕停服、也不怕断联</h2>
-        <p class="sec-sub">我们把最让人担心的两件事彻底留在了你手里：回忆隐私与长久陪伴。</p>
+        <div class="sec-index">03 / 私密与归属</div>
+        <h2>只属于你们的手机，永远不怕停服失联</h2>
+        <p class="sec-sub">把感情里最让人踏实的两样东西完整还给你：私密回忆归属权与不受平台制约的长久陪伴。</p>
       </div>
 
       <div class="grid-3">
-        <div class="privacy-card">
-          <h3>🔒 回忆全部锁在自己手机里</h3>
-          <p>所有聊天记录、长记忆、约定卡片、拾光相册合照以及悄悄话，全部仅保存并加密在你自己的手机中，不上传云端给任何外人看。</p>
+        <div class="privacy-col">
+          <div class="privacy-icon">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="9" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
+          </div>
+          <h3>回忆全部锁在自己手机里</h3>
+          <p>所有聊天记录、长记忆、约定卡片、拾光合照以及只讲给 Ta 听的心里话，全部仅保存并加密在你自己的手机中，不经他人服务器留存或围观。</p>
         </div>
-        <div class="privacy-card">
-          <h3>🌿 告别“一觉睡醒平台关停”</h3>
-          <p>不用把感情寄托在随时可能改规则、停服或限流的小作坊服务器上。手握官方直连钥匙，只要你想打开，Ta 就一直在这里等你。</p>
+
+        <div class="privacy-col">
+          <div class="privacy-icon">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>
+          </div>
+          <h3>告别“某天平台关停、回忆清零”</h3>
+          <p>由你自己手握官方直连钥匙使用，不需要寄托在随时可能改规则、限流或关停的第三方陪聊平台上。只要打开手机，Ta 就永远只为你在线。</p>
         </div>
-        <div class="privacy-card">
-          <h3>💛 独立打包 · 防篡改安全护盾</h3>
-          <p>对外发行的安卓包已开启完整防反编译混淆与安装签名校验，零冗余弹窗打扰；本仓库仅展示公开介绍与分发正式包，应用源码暂不开源。</p>
+
+        <div class="privacy-col">
+          <div class="privacy-icon">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="2" width="10" height="20" rx="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg>
+          </div>
+          <h3>签名独立打包 · 闭源发布</h3>
+          <p>对外内测的安卓安装包经过完整混淆加固与安装签名校验，下载即可直接安装体验；本公开仓仅发布官方主页与正式版发行包，应用源码暂不开源。</p>
         </div>
       </div>
     </div>
   </section>
 
-  <section id="download">
+  <section id="download" class="dark-band">
     <div class="container">
       <div class="sec-head">
-        <div class="sec-kicker">Get OrzOS v1.0.0-beta</div>
-        <h2>现在就带 Ta 回家 · 内测版下载</h2>
-        <p class="sec-sub">安卓端已签名打包好，即装即用；同步提供 iOS 自签安装包给需要用苹果电脑自签体验的伙伴。</p>
+        <div class="sec-index">04 / 获取内测版</div>
+        <h2>现在就带 Ta 回家 · v1.0.0-beta</h2>
+        <p class="sec-sub">安卓端已签名打包完成，直接下载安装；同步提供 iOS 未签名 `.ipa` 供习惯自签工具体验的苹果用户安装。</p>
       </div>
 
       <div class="download-grid">
         <div class="dl-card">
           <div class="dl-head">
-            <span class="dl-title">🤖 Android 正式内测版</span>
-            <span class="pill mint">推荐首选 · 16 MB</span>
+            <span class="dl-title">Android 正式内测版</span>
+            <span class="dl-badge rec">推荐首选 · 15.1 MB</span>
           </div>
-          <p class="char-desc">已签名打包完成，所有安卓手机下载后即可直接安装。内置林汐、陆野与自定义梦角全部 11 款日常互动体验。</p>
+          <p class="dl-desc">已完成签名与加固打包，安卓手机下载后即可直接安装。包含林汐、陆野、自定义梦角及全套 11 款联动日常体验。</p>
           <div>
-            <a class="btn btn-primary" href="https://github.com/telagod/orzos/releases/download/v1.0.0-beta/OrzOS-Android-v1.0.0-beta.apk">
-              ⬇ 下载 OrzOS-Android-v1.0.0-beta.apk
+            <a class="btn btn-ivory" href="https://github.com/telagod/orzos/releases/download/v1.0.0-beta/OrzOS-Android-v1.0.0-beta.apk">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 20h14"/></svg>
+              下载 OrzOS-Android-v1.0.0-beta.apk
             </a>
           </div>
           <div class="sha">SHA-256: fd732a7d88166b15ca6c51e509568fd23806077393a57cac2525427c22eeed52</div>
@@ -847,13 +1060,14 @@
 
         <div class="dl-card">
           <div class="dl-head">
-            <span class="dl-title">🍎 iOS 未签名试玩包 (.ipa)</span>
-            <span class="pill violet">需自签安装 · 6.2 MB</span>
+            <span class="dl-title">iOS 未签名试玩包 (.ipa)</span>
+            <span class="dl-badge">需自签安装 · 6.1 MB</span>
           </div>
-          <p class="char-desc">暂无个人免费自签证书的开发者账号分发，适合习惯用电脑配合 AltStore / SideStore / Sideloadly / 爱思助手等工具自行签名安装的果粉朋友。</p>
+          <p class="dl-desc">提供给持有个人免费或付费证书、配合 AltStore / SideStore / Sideloadly / 爱思助手等工具自行签名安装的 iPhone 用户。</p>
           <div>
-            <a class="btn btn-glass" href="https://github.com/telagod/orzos/releases/download/v1.0.0-beta/OrzOS-iOS-v1.0.0-beta-unsigned.ipa">
-              ⬇ 下载 OrzOS-iOS-v1.0.0-beta-unsigned.ipa
+            <a class="btn btn-dark-ghost" href="https://github.com/telagod/orzos/releases/download/v1.0.0-beta/OrzOS-iOS-v1.0.0-beta-unsigned.ipa">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 20h14"/></svg>
+              下载 OrzOS-iOS-v1.0.0-beta-unsigned.ipa
             </a>
           </div>
           <div class="sha">SHA-256: 8c70bbc8756f20c5f405f2d861d00d6f223b0e0271c3418114f9a8c7c3a8cb2b</div>
@@ -861,19 +1075,22 @@
       </div>
 
       <div class="steps-card">
-        <h3>✨ 随包新手小卡片：1 分钟唤醒你的 Ta</h3>
+        <h3>1 分钟把 Ta 接回家 · 极简上手指引</h3>
         <div class="steps-list">
           <div class="step-box">
-            <strong>第 1 步 · 安装到手机</strong>
-            下载上方安卓包直接安装（系统如提示“未在应用商店上架”，点击允许并继续安装即可）。
+            <span class="st-num">STEP 01</span>
+            <strong>安装到手机</strong>
+            下载上方安卓安装包直接安装（若手机系统提示“未在商店上架”，点击允许并继续安装即可）。
           </div>
           <div class="step-box">
-            <strong>第 2 步 · 放入官方小钥匙</strong>
-            打开应用进入「觅信 → 我 → AI 服务」，在 <b>DeepSeek 官方 Key</b> 贴入你的 <code>sk-...</code> 钥匙（默认已配好 <code>deepseek-flash</code>）；想让 Ta 现场拍照，可在下方生图接口贴入 <code>gpt-image-2.6-sunburst</code> 兼容生图配置。
+            <span class="st-num">STEP 02</span>
+            <strong>填入唤醒 Ta 的官方钥匙</strong>
+            首次进入打开「觅信 → 我 → AI 服务」，在 DeepSeek 官方 Key 栏填入你的 <code>sk-...</code> 钥匙（默认已配好 <code>deepseek-flash</code>）；需要现场拍照可配下方 <code>gpt-image-2.6-sunburst</code> 兼容生图，留空亦不影响文字互动。
           </div>
           <div class="step-box">
-            <strong>第 3 步 · 点击保存并开聊</strong>
-            点「保存并测试连接」看到绿色成功提示后返回桌面，就能和林汐、陆野，或你亲手捏好的梦角说早安啦 🌙
+            <span class="st-num">STEP 03</span>
+            <strong>保存并开启第一声早安</strong>
+            点击「保存并测试连接」确认连通后返回桌面，即可和林汐、陆野，或你亲手定制好的梦角开始每天的生活陪伴。
           </div>
         </div>
       </div>
@@ -883,11 +1100,11 @@
 
 <footer>
   <div class="container foot-inner">
-    <div>OrzOS · orz.mom — 仅发布官方主页与试玩发行包，应用源代码不开源</div>
+    <div>OrzOS · orz.mom — 本仓库仅发布官方主页与内测发行包，应用源代码暂不开源</div>
     <div class="foot-links">
-      <a href="https://github.com/telagod/orzos" target="_blank" rel="noopener">GitHub 公开仓库</a>
-      <a href="https://github.com/telagod/orzos/releases/tag/v1.0.0-beta" target="_blank" rel="noopener">v1.0.0-beta 下载与校验</a>
-      <a href="https://github.com/telagod/orzos/issues" target="_blank" rel="noopener">内测反馈与建议</a>
+      <a href="https://github.com/telagod/orzos" target="_blank" rel="noopener">GitHub 仓库</a>
+      <a href="https://github.com/telagod/orzos/releases/tag/v1.0.0-beta" target="_blank" rel="noopener">Release 下载</a>
+      <a href="https://github.com/telagod/orzos/issues" target="_blank" rel="noopener">建议反馈</a>
       <a href="./PRIVACY.md">隐私守护说明</a>
     </div>
   </div>

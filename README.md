@@ -6,9 +6,9 @@
 
 **如果手机里，住着一个有自己的日常、记得你每件小事、永远只为你在线的 Ta。**
 
-[![Official Website](https://img.shields.io/badge/官方网站-orz.mom-E8648C?style=for-the-badge)](https://orz.mom)
-[![Interactive Deck](https://img.shields.io/badge/在线动态演示-PPT-8B5CF6?style=for-the-badge)](https://orz.mom/deck.html)
-[![Release v1.0.0-beta](https://img.shields.io/badge/内测下载-v1.0.0--beta-34D399?style=for-the-badge)](https://github.com/telagod/orzos/releases/tag/v1.0.0-beta)
+[![Official Website](https://img.shields.io/badge/官方网站-orz.mom-B54B48?style=for-the-badge)](https://orz.mom)
+[![Interactive Deck](https://img.shields.io/badge/在线动态演示-PPT-1C1917?style=for-the-badge)](https://orz.mom/deck.html)
+[![Release v1.0.0-beta](https://img.shields.io/badge/内测下载-v1.0.0--beta-3D6B4E?style=for-the-badge)](https://github.com/telagod/orzos/releases/tag/v1.0.0-beta)
 
 > **关于本仓库**：本仓库仅作为 **OrzOS** 的官方主页展示、内测宣传素材与正式安装包发布仓库；**应用客户端与服务端源代码暂不开源**。
 
