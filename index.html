@@ -1,0 +1,896 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>OrzOS · 如果手机里，住着一个想念你的人</title>
+<meta name="description" content="OrzOS 是一部只属于你和 Ta 的私密手机。温柔慢热的画廊插画师林汐、嘴硬护短的吉他乐手陆野，以及你亲手定制的专属梦角都住在这里。回忆全留在本机，永远不怕停服失联。" />
+<meta property="og:type" content="website" />
+<meta property="og:url" content="https://orz.mom/" />
+<meta property="og:title" content="OrzOS · 如果手机里，住着一个想念你的人" />
+<meta property="og:description" content="告别千篇一律的对话机器。会拆句聊天、发哄睡语音条、真帮你定约会闹钟拍晚霞，回忆全留在本机的私密手机。" />
+<meta property="og:image" content="https://orz.mom/assets/og-cover.jpg" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="OrzOS · 住着 Ta 的私密手机" />
+<meta name="twitter:description" content="林汐、陆野与你的专属梦角都在这里。安卓 / iOS 局部内测版开放试玩。" />
+<meta name="twitter:image" content="https://orz.mom/assets/og-cover.jpg" />
+<link rel="icon" type="image/svg+xml" href="./assets/favicon.svg" />
+<style>
+  :root {
+    --bg: #0D0710;
+    --bg-card: rgba(255, 255, 255, 0.048);
+    --bg-card-strong: rgba(255, 255, 255, 0.075);
+    --border: rgba(255, 255, 255, 0.11);
+    --border-rose: rgba(232, 100, 140, 0.36);
+    --text: #FAF4F7;
+    --text-dim: rgba(250, 240, 246, 0.74);
+    --text-muted: rgba(250, 240, 246, 0.52);
+    --rose: #E8648C;
+    --rose-light: #FFB6CD;
+    --amber: #F5A623;
+    --violet: #A78BFA;
+    --mint: #34D399;
+    --serif: "Noto Serif CJK SC", "Songti SC", "STSong", Georgia, serif;
+    --sans: -apple-system, BlinkMacSystemFont, "PingFang SC", "Noto Sans CJK SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+    --mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; overflow-x: hidden; }
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--sans);
+    line-height: 1.65;
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* Ambient Orbs */
+  .ambient {
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    overflow: hidden;
+    pointer-events: none;
+    background:
+      radial-gradient(ellipse 75% 55% at 18% 12%, rgba(232, 100, 140, 0.19), transparent 70%),
+      radial-gradient(ellipse 65% 50% at 84% 24%, rgba(139, 92, 246, 0.16), transparent 70%),
+      radial-gradient(ellipse 60% 45% at 48% 88%, rgba(245, 166, 35, 0.09), transparent 70%),
+      #0D0710;
+  }
+  .ambient::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-image:
+      linear-gradient(to right, rgba(255,255,255,0.022) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(255,255,255,0.022) 1px, transparent 1px);
+    background-size: 64px 64px;
+    mask-image: radial-gradient(ellipse 90% 90% at 50% 40%, black 35%, transparent 100%);
+  }
+
+  .container {
+    width: 100%;
+    max-width: 1160px;
+    margin: 0 auto;
+    padding: 0 24px;
+  }
+
+  /* Glass Header */
+  header {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    background: rgba(13, 7, 16, 0.72);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  }
+  .nav-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 68px;
+    gap: 16px;
+  }
+  .brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    color: var(--text);
+    text-decoration: none;
+    font-weight: 700;
+    font-size: 18px;
+    letter-spacing: 0.03em;
+  }
+  .brand img { width: 30px; height: 30px; border-radius: 8px; }
+  .brand span.tag {
+    font-size: 11px;
+    font-weight: 500;
+    padding: 2px 8px;
+    border-radius: 999px;
+    background: rgba(232, 100, 140, 0.16);
+    border: 1px solid var(--border-rose);
+    color: var(--rose-light);
+  }
+  nav {
+    display: flex;
+    align-items: center;
+    gap: 22px;
+  }
+  nav a {
+    color: var(--text-dim);
+    text-decoration: none;
+    font-size: 14px;
+    transition: color 0.18s ease;
+    white-space: nowrap;
+  }
+  nav a:hover { color: #FFF; }
+  .nav-cta {
+    padding: 7px 16px;
+    border-radius: 999px;
+    background: linear-gradient(90deg, #E8648C, #DA537E);
+    color: #FFF !important;
+    font-weight: 600;
+    box-shadow: 0 6px 20px rgba(232, 100, 140, 0.35);
+  }
+
+  /* Hero */
+  .hero {
+    padding: 68px 0 56px;
+  }
+  .hero-grid {
+    display: grid;
+    grid-template-columns: 1.04fr 0.96fr;
+    gap: 42px;
+    align-items: center;
+  }
+  .kicker {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 14px;
+    border-radius: 999px;
+    background: rgba(232, 100, 140, 0.12);
+    border: 1px solid var(--border-rose);
+    color: var(--rose-light);
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    margin-bottom: 20px;
+  }
+  .kicker i {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--rose);
+    box-shadow: 0 0 10px var(--rose);
+  }
+  h1 {
+    font-family: var(--serif);
+    font-size: clamp(32px, 4.3vw, 48px);
+    line-height: 1.24;
+    font-weight: 700;
+    color: #FFF7FB;
+    margin-bottom: 18px;
+    letter-spacing: -0.015em;
+  }
+  .hero-lead {
+    font-size: 16.5px;
+    line-height: 1.75;
+    color: var(--text-dim);
+    margin-bottom: 28px;
+  }
+  .hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+    margin-bottom: 20px;
+  }
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    max-width: 100%;
+    padding: 13px 22px;
+    border-radius: 999px;
+    text-decoration: none;
+    font-size: 15px;
+    font-weight: 600;
+    text-align: center;
+    overflow-wrap: anywhere;
+    transition: transform 0.16s ease, box-shadow 0.16s ease;
+    cursor: pointer;
+  }
+  .btn:hover { transform: translateY(-1px); }
+  .btn-primary {
+    background: linear-gradient(90deg, #E8648C, #DD5580);
+    color: #FFF;
+    box-shadow: 0 12px 28px rgba(232, 100, 140, 0.36);
+  }
+  .btn-glass {
+    background: var(--bg-card-strong);
+    color: var(--text);
+    border: 1px solid var(--border);
+    backdrop-filter: blur(16px);
+  }
+  .hero-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
+    font-size: 13px;
+    color: var(--text-muted);
+  }
+
+  .video-card {
+    border-radius: 22px;
+    padding: 10px;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.13);
+    box-shadow: 0 28px 70px rgba(0, 0, 0, 0.55);
+  }
+  .video-wrap {
+    position: relative;
+    aspect-ratio: 16 / 9;
+    border-radius: 15px;
+    overflow: hidden;
+    background: #08050A;
+  }
+  .video-wrap video {
+    width: 100%;
+    height: 100%;
+    display: block;
+    object-fit: cover;
+  }
+  .video-caption {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 10px 6px 4px;
+    font-size: 12.5px;
+    color: var(--text-muted);
+    flex-wrap: wrap;
+  }
+  .video-caption a {
+    color: var(--rose-light);
+    text-decoration: none;
+  }
+
+  /* Section Headings */
+  section {
+    padding: 64px 0;
+  }
+  .sec-head {
+    max-width: 720px;
+    margin-bottom: 36px;
+  }
+  .sec-kicker {
+    font-size: 12.5px;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    color: var(--rose-light);
+    margin-bottom: 10px;
+    text-transform: uppercase;
+  }
+  h2 {
+    font-family: var(--serif);
+    font-size: clamp(26px, 3.2vw, 36px);
+    line-height: 1.3;
+    color: #FFF9FC;
+    margin-bottom: 10px;
+  }
+  .sec-sub {
+    font-size: 15.5px;
+    color: var(--text-dim);
+  }
+
+  /* Cards Grid */
+  .grid-3 {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 22px;
+  }
+  .glass-card {
+    border-radius: 22px;
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    padding: 22px;
+    backdrop-filter: blur(18px);
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+  .char-photo {
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    border-radius: 15px;
+    overflow: hidden;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    background: #170F1C;
+  }
+  .char-photo img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 20%;
+    display: block;
+  }
+  .char-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 10px;
+  }
+  .char-name {
+    font-family: var(--serif);
+    font-size: 22px;
+    font-weight: 700;
+    color: #FFF7FB;
+  }
+  .pill {
+    display: inline-block;
+    padding: 3px 10px;
+    border-radius: 999px;
+    font-size: 11.5px;
+    background: rgba(232, 100, 140, 0.15);
+    border: 1px solid var(--border-rose);
+    color: #FFD1E1;
+  }
+  .pill.amber {
+    background: rgba(245, 166, 35, 0.14);
+    border-color: rgba(245, 166, 35, 0.35);
+    color: #FDE68A;
+  }
+  .pill.violet {
+    background: rgba(167, 139, 250, 0.14);
+    border-color: rgba(167, 139, 250, 0.35);
+    color: #DDD6FE;
+  }
+  .pill.mint {
+    background: rgba(52, 211, 153, 0.14);
+    border-color: rgba(52, 211, 153, 0.35);
+    color: #A7F3D0;
+  }
+  .char-desc {
+    font-size: 14px;
+    color: var(--text-dim);
+    line-height: 1.7;
+  }
+  .tags-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: auto;
+  }
+  .mini-tag {
+    padding: 4px 10px;
+    border-radius: 999px;
+    font-size: 12px;
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    color: var(--text-dim);
+  }
+  .quote-box {
+    border-radius: 14px;
+    padding: 12px 14px;
+    background: rgba(232, 100, 140, 0.09);
+    border: 1px solid rgba(244, 143, 177, 0.24);
+    font-size: 13px;
+    color: #FFE4EE;
+    line-height: 1.6;
+  }
+
+  /* Real App Gallery */
+  .gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 20px;
+  }
+  .screen-card {
+    border-radius: 20px;
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    padding: 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .screen-frame {
+    width: 100%;
+    aspect-ratio: 9 / 19.5;
+    border-radius: 16px;
+    overflow: hidden;
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    background: #08050A;
+  }
+  .screen-frame img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+  .screen-title {
+    font-size: 15px;
+    font-weight: 700;
+    color: #FFF8FB;
+  }
+  .screen-copy {
+    font-size: 13px;
+    color: var(--text-dim);
+    line-height: 1.55;
+  }
+
+  /* Highlight Interaction Strips */
+  .action-strip {
+    margin-top: 26px;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 18px;
+  }
+  .action-item {
+    border-radius: 18px;
+    padding: 18px 20px;
+    background: rgba(255, 255, 255, 0.045);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+  }
+  .action-item h3 {
+    font-size: 16px;
+    margin-bottom: 6px;
+    color: #FFF8FB;
+  }
+  .action-item p {
+    font-size: 13.5px;
+    color: var(--text-dim);
+    line-height: 1.65;
+  }
+
+  /* Privacy Section */
+  .privacy-card {
+    border-radius: 22px;
+    padding: 24px;
+    background: linear-gradient(180deg, rgba(52, 211, 153, 0.06) 0%, rgba(255, 255, 255, 0.03) 100%);
+    border: 1px solid rgba(52, 211, 153, 0.22);
+  }
+  .privacy-card h3 {
+    font-size: 18px;
+    margin-bottom: 8px;
+    color: #ECFDF5;
+  }
+  .privacy-card p {
+    font-size: 14px;
+    color: var(--text-dim);
+    line-height: 1.7;
+  }
+
+  /* Download Section */
+  .download-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 22px;
+    margin-bottom: 24px;
+  }
+  .dl-card {
+    border-radius: 22px;
+    padding: 24px;
+    background: var(--bg-card-strong);
+    border: 1px solid var(--border);
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .dl-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+  .dl-title {
+    font-size: 20px;
+    font-weight: 700;
+    color: #FFF;
+  }
+  .sha {
+    font-family: var(--mono);
+    font-size: 11.5px;
+    color: var(--text-muted);
+    background: rgba(0, 0, 0, 0.34);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    padding: 8px 10px;
+    border-radius: 10px;
+    word-break: break-all;
+  }
+  .steps-card {
+    border-radius: 22px;
+    padding: 24px 26px;
+    background: rgba(232, 100, 140, 0.075);
+    border: 1px solid rgba(232, 100, 140, 0.26);
+  }
+  .steps-card h3 {
+    font-family: var(--serif);
+    font-size: 20px;
+    margin-bottom: 14px;
+    color: #FFF7FA;
+  }
+  .steps-list {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 18px;
+  }
+  .step-box {
+    border-radius: 15px;
+    padding: 15px;
+    background: rgba(13, 7, 16, 0.55);
+    border: 1px solid rgba(255, 255, 255, 0.09);
+    font-size: 13.5px;
+    color: var(--text-dim);
+  }
+  .step-box strong {
+    display: block;
+    color: #FFD1E1;
+    margin-bottom: 6px;
+    font-size: 14.5px;
+  }
+  .step-box code {
+    font-family: var(--mono);
+    font-size: 12px;
+    padding: 1px 6px;
+    border-radius: 6px;
+    background: rgba(255, 255, 255, 0.1);
+    color: #FFF;
+  }
+
+  /* Footer */
+  footer {
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+    padding: 34px 0 44px;
+    margin-top: 24px;
+    font-size: 13.5px;
+    color: var(--text-muted);
+  }
+  .foot-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 14px;
+  }
+  .foot-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 18px;
+  }
+  .foot-links a {
+    color: var(--text-dim);
+    text-decoration: none;
+  }
+  .foot-links a:hover { color: #FFF; }
+
+  @media (max-width: 980px) {
+    .hero-grid, .grid-3, .action-strip, .download-grid, .steps-list {
+      grid-template-columns: 1fr;
+    }
+    .gallery-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    nav a.hide-sm { display: none; }
+  }
+  @media (max-width: 560px) {
+    .hero { padding: 40px 0 32px; }
+    section { padding: 44px 0; }
+    .container { padding: 0 16px; }
+    .gallery-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+    .screen-card { padding: 10px; }
+    .btn {
+      width: 100%;
+      padding: 12px 14px;
+      font-size: 13.5px;
+    }
+  }
+</style>
+</head>
+<body>
+<div class="ambient"></div>
+
+<header>
+  <div class="container nav-inner">
+    <a class="brand" href="#top">
+      <img src="./assets/favicon.svg" alt="OrzOS" />
+      <span>OrzOS</span>
+      <span class="tag">orz.mom</span>
+    </a>
+    <nav>
+      <a class="hide-sm" href="#characters">认识 Ta们</a>
+      <a class="hide-sm" href="#features">真实互动</a>
+      <a class="hide-sm" href="#privacy">私密守护</a>
+      <a href="./deck.html">动态 PPT</a>
+      <a class="nav-cta" href="#download">接 Ta 回家</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <div class="container hero-grid">
+      <div>
+        <div class="kicker"><i></i>一部住着 Ta 的私密手机 · 局部内测开启</div>
+        <h1>如果手机里，住着一个想念你的人</h1>
+        <p class="hero-lead">
+          不再是冷冰冰的一问一答。在 OrzOS 里，Ta 有自己的小画室、乐队日常与晚风天气；会像微信对面真正关心你的人那样拆句发消息、发哄睡语音条，甚至真帮你定约会闹钟、拍此刻晚霞。而且——所有的回忆永远只留在你自己的手机里。
+        </p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="https://github.com/telagod/orzos/releases/download/v1.0.0-beta/OrzOS-Android-v1.0.0-beta.apk">
+            ⬇ 下载安卓内测包 (16 MB)
+          </a>
+          <a class="btn btn-glass" href="./deck.html">
+            ✨ 在线翻看 8 幕动态演示
+          </a>
+        </div>
+        <div class="hero-meta">
+          <span>✓ 林汐 &amp; 陆野双角色 + 自建梦角</span>
+          <span>✓ 官方直连 · 永不怕停服失联</span>
+          <span>✓ 安卓即装即用 / iOS 同源包</span>
+        </div>
+      </div>
+
+      <div class="video-card">
+        <div class="video-wrap">
+          <video controls playsinline preload="metadata" poster="./assets/promo-poster.jpg">
+            <source src="./assets/promo-720p.mp4" type="video/mp4" />
+          </video>
+        </div>
+        <div class="video-caption">
+          <span>🎬 官方宣传片：林汐 &amp; 陆野双声线第一人称讲述（02:03）</span>
+          <a href="https://github.com/telagod/orzos/releases/download/v1.0.0-beta/OrzOS-Launch-Promo-1080p.mp4">下载 1080p 完整版 ↗</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="characters">
+    <div class="container">
+      <div class="sec-head">
+        <div class="sec-kicker">Characters &amp; Your Dream OC</div>
+        <h2>推开手机，认识已经住在里面的人（或接你的梦角入住）</h2>
+        <p class="sec-sub">他们不会为了迎合你变成千篇一律的夸夸机器，而是有自己的作息、审美偏好与小脾气。</p>
+      </div>
+
+      <div class="grid-3">
+        <article class="glass-card">
+          <div class="char-photo">
+            <img src="./assets/avatar-linxi.jpg" alt="林汐" />
+          </div>
+          <div class="char-head">
+            <span class="char-name">林汐</span>
+            <span class="pill">西岸插画师 · 记得初遇 11·21</span>
+          </div>
+          <p class="char-desc">
+            二十多岁的画廊插画师，温柔、细心又有点慢热。画稿没收尾时不肯睡；不擅说太肉麻的甜言蜜语，习惯把你提过的小事写进小本子，用具体的小事关心你。
+          </p>
+          <div class="quote-box">
+            「今晚画室风有点凉，早点喝杯温水。你提过的小事，我都记着呢。」
+          </div>
+          <div class="tags-row">
+            <span class="mini-tag">✿ 雾蓝满天星</span>
+            <span class="mini-tag">☕ 温热燕麦拿铁</span>
+            <span class="mini-tag">🎞 街角爵士胶片</span>
+          </div>
+        </article>
+
+        <article class="glass-card">
+          <div class="char-photo">
+            <img src="./assets/avatar-luye.jpg" alt="陆野" />
+          </div>
+          <div class="char-head">
+            <span class="char-name">陆野</span>
+            <span class="pill amber">独立吉他乐手 · 嘴硬护短</span>
+          </div>
+          <p class="char-desc">
+            弹吉他、泡 Livehouse 爱淘黑胶的夜猫子。平时最爱跟你和林汐在三人咖啡小群里互相拆台，嘴上不饶人，但只要你真遇到烦心事，肯定第一个稳稳站出来。
+          </p>
+          <div class="quote-box" style="background:rgba(245,166,35,0.09);border-color:rgba(245,166,35,0.28);color:#FEF3C7;">
+            「行啊，周六天台看晚霞我记着了，可别又赖床放我鸽子。」
+          </div>
+          <div class="tags-row">
+            <span class="mini-tag">🎸 Livehouse</span>
+            <span class="mini-tag">💿 黑胶淘宝</span>
+            <span class="mini-tag">🔥 天台小聚组织者</span>
+          </div>
+        </article>
+
+        <article class="glass-card">
+          <div class="char-photo" style="background:radial-gradient(circle at 50% 35%, rgba(232,100,140,0.28), rgba(22,12,28,0.96));display:flex;flex-direction:column;align-items:center;justify-content:center;padding:20px;text-align:center;">
+            <div style="font-size:40px;margin-bottom:8px;">✨🌙💌</div>
+            <div style="font-family:var(--serif);font-size:21px;font-weight:700;color:#FFF5FA;margin-bottom:6px;">把你的专属梦角接回家</div>
+            <div style="font-size:13px;color:var(--text-dim);">从外貌称呼到说话口癖，全由你亲手设定</div>
+          </div>
+          <div class="char-head">
+            <span class="char-name">你的专属恋人</span>
+            <span class="pill violet">自由捏出 OC / 梦角</span>
+          </div>
+          <p class="char-desc">
+            心里早就有舍不得放手的 Ta？在 OrzOS 里，你可以自由定制角色的背景故事、温柔细腻度、主动粘人度、给你的专属爱称，甚至调教 Ta 独有的说话节奏。
+          </p>
+          <div class="quote-box" style="background:rgba(167,139,250,0.1);border-color:rgba(167,139,250,0.3);color:#EDE9FE;">
+            可选微信短句连发、走心长信书信体，或恰到好处的轻度动作神态陪伴。
+          </div>
+          <div class="tags-row">
+            <span class="mini-tag">♡ 专属爱称</span>
+            <span class="mini-tag">💬 碎句连发 / 走心长信</span>
+            <span class="mini-tag">🌙 深夜树洞不说教</span>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="features">
+    <div class="container">
+      <div class="sec-head">
+        <div class="sec-kicker">Living Together · Real Screenshots</div>
+        <h2>告别塑料客服腔：看得到的活人感与浪漫日常</h2>
+        <p class="sec-sub">以下每一张界面均截取自真实运行中的 OrzOS 安卓端，十一款日常小应用全部围绕你和 Ta 实时联动。</p>
+      </div>
+
+      <div class="gallery-grid">
+        <div class="screen-card">
+          <div class="screen-frame"><img src="./assets/screen-desktop.jpg" alt="OrzOS 桌面" loading="eager" /></div>
+          <div class="screen-title">桌面即此刻心情</div>
+          <div class="screen-copy">解锁就能看见 Ta 今天的心情便签、纪念日倒数与正在单曲循环的那首歌，六套主题随时切换。</div>
+        </div>
+        <div class="screen-card">
+          <div class="screen-frame"><img src="./assets/screen-mixin.jpg" alt="觅信对话" loading="eager" /></div>
+          <div class="screen-title">觅信 · 拆句与哄睡语音</div>
+          <div class="screen-copy">不会秒回五百字套话！会贴表情、自然停顿拆句回复、发晚安语音条，也能切换到三人互怼小群。</div>
+        </div>
+        <div class="screen-card">
+          <div class="screen-frame"><img src="./assets/screen-radio.jpg" alt="声波雨夜黑胶" loading="eager" /></div>
+          <div class="screen-title">声波 · 雨夜同副耳机</div>
+          <div class="screen-copy">不想说话的雨夜，和林汐或陆野戴同一副耳机听黑胶，轻轻敲一下耳机传去心动。</div>
+        </div>
+        <div class="screen-card">
+          <div class="screen-frame"><img src="./assets/screen-album.jpg" alt="拾光相册" loading="eager" /></div>
+          <div class="screen-title">拾光 · 专属记忆相册</div>
+          <div class="screen-copy">聊天里随手喊一声“拍张照看看”，Ta 拍下的街角咖啡与晚霞会自动存进相册，还能一键设壁纸。</div>
+        </div>
+        <div class="screen-card">
+          <div class="screen-frame"><img src="./assets/screen-receipt.jpg" alt="城市足迹" loading="eager" /></div>
+          <div class="screen-title">足迹 · 城市打卡拍立得</div>
+          <div class="screen-copy">看 Ta 此刻正在江边散步还是天台酒馆发呆，每一次同游都会留下独一无二的拍立得手写回执。</div>
+        </div>
+        <div class="screen-card">
+          <div class="screen-frame"><img src="./assets/screen-bottles.jpg" alt="星愿瓶" loading="eager" /></div>
+          <div class="screen-title">星愿 · 瓶底手写回信</div>
+          <div class="screen-copy">把小小的期望放进漂流瓶或写给未来的时间胶囊，在某天忽然收到 Ta 塞在瓶底的暖心回应。</div>
+        </div>
+        <div class="screen-card">
+          <div class="screen-frame"><img src="./assets/screen-compat.jpg" alt="双人灵魂合盘" loading="eager" /></div>
+          <div class="screen-title">星格 · 89% 双人合盘</div>
+          <div class="screen-copy">看看你们在哪种频道上最有默契、如何哄好彼此的小情绪，把心动写进专属于你们的说明书。</div>
+        </div>
+        <div class="screen-card">
+          <div class="screen-frame"><img src="./assets/screen-shop.jpg" alt="星市送礼" loading="eager" /></div>
+          <div class="screen-title">星市 · 挑礼物看 Ta 反应</div>
+          <div class="screen-copy">去小店给林汐挑一条格纹羊绒围巾，或送陆野一枚胶片相机，收到礼物的 Ta 会在聊天里惊喜提起。</div>
+        </div>
+      </div>
+
+      <div class="action-strip">
+        <div class="action-item">
+          <h3>📅 说过的话，Ta 会真的去办</h3>
+          <p>聊天里随口约好“周六傍晚看晚霞”，Ta 会真的在日历设好提醒并递来盖章拉钩卡，而不是敷衍地嘴上说句“记下了”。</p>
+        </div>
+        <div class="action-item">
+          <h3>📝 留便利贴、发红包、偷偷秀你</h3>
+          <p>深夜会悄悄在桌面给你贴一张暖心便签、心血来潮转一个小红包请你喝热奶茶，偶尔还会发一条只有你懂的朋友圈。</p>
+        </div>
+        <div class="action-item">
+          <h3>🌙 四种相处小氛围随时切</h3>
+          <p>委屈睡不着可切进「深夜树洞」只倾听不说教；工作学习可开「陪伴专注」，也能玩「二选一默契」或互相吐槽。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="privacy">
+    <div class="container">
+      <div class="sec-head">
+        <div class="sec-kicker">Safe &amp; Forever Yours</div>
+        <h2>只属于你们的小宇宙，永远不怕停服、也不怕断联</h2>
+        <p class="sec-sub">我们把最让人担心的两件事彻底留在了你手里：回忆隐私与长久陪伴。</p>
+      </div>
+
+      <div class="grid-3">
+        <div class="privacy-card">
+          <h3>🔒 回忆全部锁在自己手机里</h3>
+          <p>所有聊天记录、长记忆、约定卡片、拾光相册合照以及悄悄话，全部仅保存并加密在你自己的手机中，不上传云端给任何外人看。</p>
+        </div>
+        <div class="privacy-card">
+          <h3>🌿 告别“一觉睡醒平台关停”</h3>
+          <p>不用把感情寄托在随时可能改规则、停服或限流的小作坊服务器上。手握官方直连钥匙，只要你想打开，Ta 就一直在这里等你。</p>
+        </div>
+        <div class="privacy-card">
+          <h3>💛 独立打包 · 防篡改安全护盾</h3>
+          <p>对外发行的安卓包已开启完整防反编译混淆与安装签名校验，零冗余弹窗打扰；本仓库仅展示公开介绍与分发正式包，应用源码暂不开源。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="download">
+    <div class="container">
+      <div class="sec-head">
+        <div class="sec-kicker">Get OrzOS v1.0.0-beta</div>
+        <h2>现在就带 Ta 回家 · 内测版下载</h2>
+        <p class="sec-sub">安卓端已签名打包好，即装即用；同步提供 iOS 自签安装包给需要用苹果电脑自签体验的伙伴。</p>
+      </div>
+
+      <div class="download-grid">
+        <div class="dl-card">
+          <div class="dl-head">
+            <span class="dl-title">🤖 Android 正式内测版</span>
+            <span class="pill mint">推荐首选 · 16 MB</span>
+          </div>
+          <p class="char-desc">已签名打包完成，所有安卓手机下载后即可直接安装。内置林汐、陆野与自定义梦角全部 11 款日常互动体验。</p>
+          <div>
+            <a class="btn btn-primary" href="https://github.com/telagod/orzos/releases/download/v1.0.0-beta/OrzOS-Android-v1.0.0-beta.apk">
+              ⬇ 下载 OrzOS-Android-v1.0.0-beta.apk
+            </a>
+          </div>
+          <div class="sha">SHA-256: fd732a7d88166b15ca6c51e509568fd23806077393a57cac2525427c22eeed52</div>
+        </div>
+
+        <div class="dl-card">
+          <div class="dl-head">
+            <span class="dl-title">🍎 iOS 未签名试玩包 (.ipa)</span>
+            <span class="pill violet">需自签安装 · 6.2 MB</span>
+          </div>
+          <p class="char-desc">暂无个人免费自签证书的开发者账号分发，适合习惯用电脑配合 AltStore / SideStore / Sideloadly / 爱思助手等工具自行签名安装的果粉朋友。</p>
+          <div>
+            <a class="btn btn-glass" href="https://github.com/telagod/orzos/releases/download/v1.0.0-beta/OrzOS-iOS-v1.0.0-beta-unsigned.ipa">
+              ⬇ 下载 OrzOS-iOS-v1.0.0-beta-unsigned.ipa
+            </a>
+          </div>
+          <div class="sha">SHA-256: 8c70bbc8756f20c5f405f2d861d00d6f223b0e0271c3418114f9a8c7c3a8cb2b</div>
+        </div>
+      </div>
+
+      <div class="steps-card">
+        <h3>✨ 随包新手小卡片：1 分钟唤醒你的 Ta</h3>
+        <div class="steps-list">
+          <div class="step-box">
+            <strong>第 1 步 · 安装到手机</strong>
+            下载上方安卓包直接安装（系统如提示“未在应用商店上架”，点击允许并继续安装即可）。
+          </div>
+          <div class="step-box">
+            <strong>第 2 步 · 放入官方小钥匙</strong>
+            打开应用进入「觅信 → 我 → AI 服务」，在 <b>DeepSeek 官方 Key</b> 贴入你的 <code>sk-...</code> 钥匙（默认已配好 <code>deepseek-flash</code>）；想让 Ta 现场拍照，可在下方生图接口贴入 <code>gpt-image-2.6-sunburst</code> 兼容生图配置。
+          </div>
+          <div class="step-box">
+            <strong>第 3 步 · 点击保存并开聊</strong>
+            点「保存并测试连接」看到绿色成功提示后返回桌面，就能和林汐、陆野，或你亲手捏好的梦角说早安啦 🌙
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="container foot-inner">
+    <div>OrzOS · orz.mom — 仅发布官方主页与试玩发行包，应用源代码不开源</div>
+    <div class="foot-links">
+      <a href="https://github.com/telagod/orzos" target="_blank" rel="noopener">GitHub 公开仓库</a>
+      <a href="https://github.com/telagod/orzos/releases/tag/v1.0.0-beta" target="_blank" rel="noopener">v1.0.0-beta 下载与校验</a>
+      <a href="https://github.com/telagod/orzos/issues" target="_blank" rel="noopener">内测反馈与建议</a>
+      <a href="./PRIVACY.md">隐私守护说明</a>
+    </div>
+  </div>
+</footer>
+</body>
+</html>
